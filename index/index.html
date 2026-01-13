@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江西傳藝風味外省面 - 韓文互動菜單</title>
+    <style>
+        /* --- 基礎設定 (CSS) --- */
+        :root {
+            --primary-color: #8b0000; /* 深紅色 */
+            --bg-color: #fdfbf7;      /* 米黃色宣紙質感 */
+            --text-color: #333;
+            --card-bg: #fff;
+            --accent-gold: #c5a059;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- 標題區 --- */
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* --- 導航選單 (Tabs) --- */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #fff;
+            padding: 10px 0;
+            border-bottom: 2px solid var(--accent-gold);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid transparent;
+            padding: 12px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 0.95rem; /* 稍微縮小字體以容納雙語 */
+            font-weight: bold;
+            color: #555;
+            transition: 0.3s;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column; /* 讓韓文在中文下方 */
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .nav-btn span.kr {
+            font-size: 0.8rem;
+            font-weight: normal;
+            margin-top: 2px;
+            color: #777;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .nav-btn.active span.kr {
+            color: #ffcccc;
+        }
+
+        .nav-btn:hover:not(.active) {
+            background-color: #eee;
+        }
+
+        /* --- 主要內容區 --- */
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* --- 菜單網格 --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* --- 菜色卡片 --- */
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            position: relative;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(139, 0, 0, 0.8);
+            color: #fff;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+
+        .card-body {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title-cn {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .card-title-kr {
+            font-size: 1rem;
+            color: #555;
+            margin: 5px 0 10px;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .price-box {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .price-val {
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 1.1rem;
+        }
+
+        /* --- 分頁按鈕 --- */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .page-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background-color: #a50000;
+        }
+
+        .page-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* --- RWD 手機優化 --- */
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                justify-content: flex-start; /* 手機版靠左開始，方便滑動 */
+                padding-left: 10px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>江西傳藝風味外省面</h1>
+    <p>강서전예 풍미 외성면</p>
+</header>
+
+<nav id="category-nav">
+    </nav>
+
+<main>
+    <div id="menu-container" class="menu-grid">
+        </div>
+
+    <div class="pagination">
+        <button id="prev-btn" class="page-btn" onclick="changePage(-1)">← 上一頁 (이전)</button>
+        <span id="page-info" class="page-info">1 / 1</span>
+        <button id="next-btn" class="page-btn" onclick="changePage(1)">下一頁 (다음) →</button>
+    </div>
+</main>
+
+<script>
+    // --- 1. 菜單資料庫 (Data) ---
+    // 已根據照片 17682903682857626622991202129353_2b106b.jpg 校正價格與品項
+    const menuData = [
+        {
+            category: "noodles",
+            nameCN: "麵食與湯品",
+            nameKR: "면류 & 국물 요리", // 導航按鈕的韓文
+            items: [
+                { id: "01", nameCN: "豬肉乾麵", nameKR: "돼지고기 비빔면", priceL: 85, priceS: 70, img: "01.jpg" },
+                { id: "02", nameCN: "豬肉湯麵", nameKR: "돼지고기 탕면", priceL: 85, priceS: 70, img: "02.jpg" },
+                { id: "03", nameCN: "榨菜肉絲乾麵", nameKR: "짜차이 돼지고기 비빔면", priceL: 85, priceS: 70, img: "03.jpg" },
+                { id: "04", nameCN: "榨菜肉絲湯麵", nameKR: "짜차이 돼지고기 탕면", priceL: 85, priceS: 70, img: "04.jpg" },
+                { id: "05", nameCN: "餛飩乾麵", nameKR: "완탕 비빔면", priceL: 95, priceS: 80, img: "05.jpg" },
+                { id: "06", nameCN: "餛飩湯麵", nameKR: "완탕면", priceL: 95, priceS: 80, img: "06.jpg" },
+                { id: "07", nameCN: "牛肉乾麵", nameKR: "우육 비빔면", priceL: 190, priceS: 160, img: "07.jpg" },
+                { id: "08", nameCN: "牛肉麵(有肉)", nameKR: "우육면", priceL: 190, priceS: 160, img: "08.jpg" },
+                { id: "09", nameCN: "牛肉湯麵(無肉)", nameKR: "우육탕면 (고기 없음)", priceL: 95, priceS: 80, img: "09.jpg" },
+                { id: "10", nameCN: "餛飩湯", nameKR: "완탕 (훈툰)", priceL: 65, priceS: 55, img: "10.jpg" },
+                { id: "11", nameCN: "榨菜肉絲湯", nameKR: "짜차이 돼지고기 국", priceL: 65, priceS: 55, img: "11.jpg" },
+                { id: "12", nameCN: "牛肉湯", nameKR: "우육탕 (소고기국)", priceL: 190, priceS: 160, img: "12.jpg" }
+            ]
+        },
+        {
+            category: "vegetables",
+            nameCN: "青菜類",
+            nameKR: "채소 요리",
+            items: [
+                { id: "21", nameCN: "杏鮑菇", nameKR: "새송이 버섯", price: 50, img: "21.jpg" },
+                { id: "22", nameCN: "大陸妹", nameKR: "데친 상추", price: 50, img: "22.jpg" },
+                { id: "23", nameCN: "枸杞葉", nameKR: "구기자 잎", price: 50, img: "path/to/23.jpg" },
+                { id: "24", nameCN: "空心菜", nameKR: "공심채볶음", price: 50, img: "24.jpg" },
+                { id: "25", nameCN: "地瓜葉", nameKR: "고구마 잎", price: 50, img: "25.jpg" }
+            ]
+        },
+        {
+            category: "sides",
+            nameCN: "小菜",
+            nameKR: "반찬 (Side Dishes)",
+            items: [
+                { id: "31", nameCN: "涼拌海帶芽", nameKR: "미역 줄기 무침", price: 45, img: "31.jpg" },
+                { id: "32", nameCN: "皮蛋豆腐", nameKR: "피단 두부", price: 50, img: "32.jpg" },
+                { id: "33", nameCN: "炒小丁香", nameKR: "잔멸치 볶음", price: 50, img: "33.jpg" },
+                { id: "34", nameCN: "涼拌鴨掌", nameKR: "오리발 냉채", price: 50, img: "34.jpg" },
+                { id: "35", nameCN: "韓式泡菜", nameKR: "김치", price: 50, img: "35.jpg" },
+                { id: "36", nameCN: "牛腱、肚拼盤", nameKR: "소고기 사태 & 양 모둠", price: 120, img: "36.jpg" }
+            ]
+        },
+        {
+            category: "braised",
+            nameCN: "滷味",
+            nameKR: "루웨이 (Braised Dishes)",
+            items: [
+                { id: "41", nameCN: "滷蛋", nameKR: "간장 계란", price: 20, unit: "顆", img: "41.jpg" },
+                { id: "42", nameCN: "皮蛋", nameKR: "삭힌 오리알", price: 25, img: "42.jpg" },
+                { id: "43", nameCN: "小豆干", nameKR: "작은 건두부 조림", price: 25, img: "43.jpg" },
+                { id: "44", nameCN: "大豆干", nameKR: "큰 건두부 조림", price: 25, img: "44.jpg" },
+                { id: "45", nameCN: "蘭花干", nameKR: "튀긴 두부 조림", price: 20, img: "45.jpg" },
+                { id: "46", nameCN: "海帶", nameKR: "다시마", price: 20, img: "46.jpg" },
+                { id: "47", nameCN: "米血", nameKR: "돼지 피 찹쌀떡", price: 20, img: "47.jpg" },
+                { id: "48", nameCN: "粉腸", nameKR: "분홍 소세지", price: 30, img: "48.jpg" },
+                { id: "49", nameCN: "豬皮", nameKR: "돼지 껍데기", price: 25, img: "49.jpg" },
+                { id: "50", nameCN: "豬心", nameKR: "돼지 염통", price: 35, img: "50.jpg" },
+                { id: "51", nameCN: "豬耳朵", nameKR: "돼지 귀", price: 45, img: "51.jpg" },
+                { id: "52", nameCN: "豬肉筋", nameKR: "돼지 힘줄", price: 90, img: "52.jpg" },
+                { id: "53", nameCN: "肝連", nameKR: "갈매기살", price: 90, img: "53.jpg" },
+                { id: "54", nameCN: "豆皮", nameKR: "두부피", price: 25, img: "path/to/54.jpg" },
+                { id: "55", nameCN: "大腸", nameKR: "돼지 대창", price: 85, img: "55.jpg" },
+                { id: "56", nameCN: "鴨胗", nameKR: "오리 똥집", price: 30, img: "path/to/56.jpg" }
+            ]
+        },
+        {
+            category: "drinks",
+            nameCN: "飲料",
+            nameKR: "음료",
+            items: [
+                { id: "61", nameCN: "冬瓜茶", nameKR: "동과차", price: 30, img: "61.jpg" },
+                { id: "62", nameCN: "紅茶", nameKR: "홍차", price: 30, img: "62.jpg" },
+                { id: "63", nameCN: "蘋果西打", nameKR: "애플 사이다", price: 25, img: "63.jpg" },
+                { id: "64", nameCN: "雪碧", nameKR: "스프라이트", price: 25, img: "64.jpg" },
+                { id: "65", nameCN: "可樂", nameKR: "콜라", price: 25, img: "65.jpg" }
+            ]
+        }
+    ];
+
+    // --- 2. 系統變數 ---
+    let currentCategoryIndex = 0;
+    let currentPage = 1;
+    const itemsPerPage = 6; // 每頁顯示 6 個
+
+    // --- 3. 初始化 ---
+    document.addEventListener("DOMContentLoaded", () => {
+        renderNav();
+        renderMenu();
+    });
+
+    // --- 4. 渲染導航列 ---
+    function renderNav() {
+        const navContainer = document.getElementById("category-nav");
+        navContainer.innerHTML = "";
+
+        menuData.forEach((cat, index) => {
+            const btn = document.createElement("button");
+            btn.className = `nav-btn ${index === currentCategoryIndex ? 'active' : ''}`;
+            // 修改：按鈕內包含中文和韓文
+            btn.innerHTML = `${cat.nameCN} <span class="kr">${cat.nameKR}</span>`;
+            btn.onclick = () => switchCategory(index);
+            navContainer.appendChild(btn);
+        });
+    }
+
+    // --- 5. 切換分類 ---
+    function switchCategory(index) {
+        currentCategoryIndex = index;
+        currentPage = 1; // 切換分類時重置回第一頁
+        renderNav();
+        renderMenu();
+    }
+
+    // --- 6. 渲染菜單內容 ---
+    function renderMenu() {
+        const container = document.getElementById("menu-container");
+        container.innerHTML = "";
+        
+        const categoryData = menuData[currentCategoryIndex];
+        const allItems = categoryData.items;
+
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const itemsToShow = allItems.slice(startIndex, endIndex);
+
+        const totalPages = Math.ceil(allItems.length / itemsPerPage);
+
+        itemsToShow.forEach(item => {
+            let priceHtml = '';
+            if (item.priceL && item.priceS) {
+                priceHtml = `
+                    <div class="price-row"><span>大 (대)</span> <span class="price-val">$${item.priceL}</span></div>
+                    <div class="price-row"><span>小 (소)</span> <span class="price-val">$${item.priceS}</span></div>
+                `;
+            } else {
+                priceHtml = `
+                    <div class="price-row"><span>價格</span> <span class="price-val">$${item.price}</span></div>
+                `;
+            }
+
+            // 圖片佔位符
+            const imgSrc = item.img.includes("path/to") 
+                ? `https://via.placeholder.com/400x300/e0e0e0/8b0000?text=${item.id}` 
+                : item.img;
+
+            const card = document.createElement("div");
+            card.className = "menu-card";
+            card.innerHTML = `
+                <div class="card-img-container">
+                    <img src="${imgSrc}" alt="${item.nameCN}">
+                    <div class="card-tag">No. ${item.id}</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title-cn">${item.nameCN}</h3>
+                    <p class="card-title-kr">${item.nameKR}</p>
+                    <div class="price-box">
+                        ${priceHtml}
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        document.getElementById("page-info").textContent = `${currentPage} / ${totalPages > 0 ? totalPages : 1}`;
+        document.getElementById("prev-btn").disabled = currentPage === 1;
+        document.getElementById("next-btn").disabled = currentPage >= totalPages;
+    }
+
+    // --- 7. 換頁 ---
+    function changePage(delta) {
+        currentPage += delta;
+        renderMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
